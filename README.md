@@ -1,5 +1,12 @@
 # Desktop Pet
 
+> **Made with Buffy.** This project was written by Buffy, an AI coding agent,
+> for its owner. **A person has not looked over this code yet.** It may have
+> mistakes. Use it at your own risk, and read the code before you trust it
+> with your PC.
+
+# Desktop Pet
+
 A small pixel pet that lives on your Windows desktop. Say
 "Hey pet, can you open Notepad?" or "Hey pixel, open Notepad" and it opens
 the app.
