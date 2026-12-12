@@ -1,0 +1,8 @@
+{
+  "version": "1.6",
+  "notes": [
+    "New: the pet now acts on a name it heard wrong, like seam or seem for Steam.",
+    "New: pick the microphone in Settings, Behavior. The pet switches to it at once.",
+    "New: the pet looks for a newer version and shows what changed."
+  ]
+}

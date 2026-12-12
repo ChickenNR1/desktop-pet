@@ -1,0 +1,9 @@
+{
+  "version": "1.5",
+  "download": "https://github.com/YOUR-NAME/desktop-pet/releases/download/v1.5/desktop-pet-1.5.zip",
+  "page": "https://github.com/YOUR-NAME/desktop-pet",
+  "notes": [
+    "Write one line about the change.",
+    "Write another line. Each note is one short sentence."
+  ]
+}

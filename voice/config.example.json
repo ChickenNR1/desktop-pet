@@ -1,0 +1,20 @@
+{
+  "language": "auto",
+  "asr_engine": "auto",
+  "wake_word": "hey pixel, hey pixie, hey pixal, hey pixels, hey pickle, hey pexel, hey pixl, hey pet",
+  "wake_score": 1.0,
+  "wake_threshold": 0.25,
+  "voice": "af_heart",
+  "speed": 1.0,
+  "synth_threads": 2,
+  "microphone": null,
+  "input_device_index": null,
+  "speaker_threshold": 0.55,
+  "listen_seconds": 6.0,
+  "silence_seconds": 0.6,
+  "follow_up": true,
+  "follow_up_seconds": 2.0,
+  "follow_up_turns": 3,
+  "chime": true,
+  "allow_guests": true
+}

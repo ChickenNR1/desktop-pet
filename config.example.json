@@ -1,0 +1,23 @@
+{
+  "pet_name": "pet, pixel",
+  "port": 8765,
+  "require_wake_word": true,
+  "follow_up_seconds": 10.0,
+  "answer_follow_up": true,
+  "answer_follow_up_seconds": 2.0,
+  "learning_log": true,
+  "sleep_after_seconds": 90.0,
+  "wander": true,
+  "always_on_top": true,
+  "sprite": "",
+  "scale": 1.0,
+  "chat_mode": false,
+  "brainy_mode": false,
+  "ai_provider": "freebuff",
+  "ai_base_url": "",
+  "ai_model": "",
+  "ai_api_key": "",
+  "update_check": true,
+  "update_url": "",
+  "update_skipped": ""
+}
