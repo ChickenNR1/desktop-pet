@@ -1,11 +1,5 @@
 # Desktop Pet
 
-> **Made with Buffy.** This project was written by Buffy, an AI coding agent,
-> for its owner. **A person has not looked over this code yet.** It may have
-> mistakes. Use it at your own risk, and read the code before you trust it
-> with your PC.
-
-
 A small pixel pet that lives on your Windows desktop. Say
 "Hey pet, can you open Notepad?" or "Hey pixel, open Notepad" and it opens
 the app.
@@ -438,3 +432,5 @@ Phrases like "open the calculator app" or "open up spotify" also work.
 
 If a name sounds close to an app that is open or installed, the pet uses
 that app. For example "close seem" closes Steam.
+
+<sub>Made with Buffy, a human didn't verify it yet</sub>
