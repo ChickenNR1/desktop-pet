@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ctypes
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -385,6 +386,18 @@ def wait_for_window(name: str, timeout: float = 12.0) -> bool:
     return False
 
 
+def _same_key(title: str, person: str) -> bool:
+    """True when the person is in the window title, letter by letter.
+
+    The title "@Matthew" must match "matthew". The title "@Tim" must not match
+    "matthew" only because of the shared letters.
+    """
+    want = re.sub(r"[^a-z0-9]+", "", (person or "").lower())
+    if not want:
+        return False
+    return want in re.sub(r"[^a-z0-9]+", "", (title or "").lower())
+
+
 def window_title(hwnd: int) -> str:
     """The title of one window."""
     length = user32.GetWindowTextLengthW(hwnd)
@@ -419,8 +432,8 @@ def send_message(name: str, person: str, text: str) -> tuple[bool, str]:
     time.sleep(1.2)
     _press(VK["enter"])
     time.sleep(1.3)
-    title = normalize(window_title(user32.GetForegroundWindow()))
-    if normalize(person) not in title:
+    title = window_title(user32.GetForegroundWindow())
+    if not _same_key(title, person):
         _press(VK["escape"])
         return False, f"I cannot find {person}. Nothing was sent."
     type_text(text)

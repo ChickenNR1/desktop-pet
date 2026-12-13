@@ -1,8 +1,7 @@
 {
-  "version": "1.9",
+  "version": "1.9.1",
   "notes": [
-    "New: tell someone on Discord or Slack. Say: tell matthew on discord I will be there in 10. The pet finds the name, checks the talk it landed in, then sends your line.",
-    "New: search on Brave. Say: search for used bikes on brave.",
-    "Fixed: the pet opened Discord and stopped when you asked it to tell someone. It now does the whole job."
+    "Fix: before it sends a Discord or Slack message, the pet now needs the exact name in the talk title. \"matthew\" does not match \"@Tim\" any more.",
+    "If the name is not exact, the pet sends nothing and says it cannot find that person."
   ]
 }
