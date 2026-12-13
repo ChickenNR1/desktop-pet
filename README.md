@@ -7,6 +7,30 @@ the app.
 This folder holds the code. The art goes in `assets/pet/` (see its README for
 the file names and sizes).
 
+## Meet the pets
+
+Pick your pet in Settings, Sprite. Each one has a place it calls home.
+
+We are introducing Chatty, at home on a mossy log in a green forest.
+
+![Chatty, on a mossy log in a green forest](assets/pet/scenes/web/chatty.jpg)
+
+We are introducing Deepfin, at home in a coral reef under water.
+
+![Deepfin, in a coral reef under water](assets/pet/scenes/web/deepfin.jpg)
+
+We are introducing Moony, at home in a meadow under a full moon.
+
+![Moony, in a meadow under a full moon](assets/pet/scenes/web/moony.jpg)
+
+We are introducing Vibey, at home on a basalt ledge by a lava river.
+
+![Vibey, on a basalt ledge by a lava river](assets/pet/scenes/web/vibey.jpg)
+
+We are introducing Snowy, at home on a ridge in snowy mountains.
+
+![Snowy, on a ridge in snowy mountains](assets/pet/scenes/web/snowy.jpg)
+
 ## Run
 
 ```bash

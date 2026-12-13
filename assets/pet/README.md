@@ -46,6 +46,22 @@ grid into the four sheets, so the base pose keeps every cell of the drawing. Old
 - The pet is about **150 px wide** and sits on the bottom edge. The rest of the frame is empty space.
 - File names are lowercase with hyphens. Do not rename them.
 
+## Scenes
+
+`scenes/` holds one picture per pet in its own landscape, for the GitHub page
+and the site. `scenes/terrain/` is the landscape alone: a picture with no
+creature in it. `tools/make_scenes.py` puts the real sprite (`frame-00.png`)
+into the landscape, so the pet look is exact. `scenes/web/` holds the smaller
+JPEG copies for the page.
+
+| Pet | Landscape |
+| --- | --- |
+| Chatty | a mossy log in a green forest |
+| Deepfin | a coral reef under water |
+| Moony | a meadow under a full moon |
+| Vibey | a basalt ledge by a lava river |
+| Snowy | a ridge in snowy mountains |
+
 ## Concepts
 
 `concepts/` holds look references as JPEG. Use them to draw the sprites. They are not sprites.
