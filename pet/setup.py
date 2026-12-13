@@ -67,12 +67,14 @@ def copy_assets() -> bool:
 
 def defaults(config, first_run: bool) -> bool:
     """Fill what a new build needs. Returns True when config changed."""
-    before = (config.ai_api_key, config.brainy_mode, config.update_url)
+    before = (config.ai_api_key, config.brainy_mode, config.update_url, config.suggest_key)
 
     if first_run:
-        # A key of the person who built the app must never ship.
+        # A key of the person who built the app must never ship. The owner key
+        # of the suggestion inbox is for the owner only.
         config.ai_api_key = ""
         config.brainy_mode = False
+        config.suggest_key = ""
     if not config.update_url.strip():
         info = _read(CODE_ROOT / "build_info.json")
         config.update_url = str(info.get("update_url") or "").strip()
@@ -92,7 +94,12 @@ def defaults(config, first_run: bool) -> bool:
     except Exception as exc:  # noqa: BLE001
         print(f"Voice: cannot write the voice settings ({exc})")
 
-    return before != (config.ai_api_key, config.brainy_mode, config.update_url)
+    return before != (
+        config.ai_api_key,
+        config.brainy_mode,
+        config.update_url,
+        config.suggest_key,
+    )
 
 
 def ready_note() -> str:

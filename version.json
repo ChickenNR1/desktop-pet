@@ -1,8 +1,8 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "notes": [
-    "New: the pet now acts on a name it heard wrong, like seam or seem for Steam.",
-    "New: pick the microphone in Settings, Behavior. The pet switches to it at once.",
-    "New: the pet looks for a newer version and shows what changed."
+    "New: a suggestion box in Settings, Suggest. Write a note there and it goes to the person who made the pet.",
+    "New: the owner of the pet has an inbox in Settings, Suggest, and marks the notes as read.",
+    "New: the download page has a suggestion box too, for people who do not use the app."
   ]
 }

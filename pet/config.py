@@ -65,6 +65,8 @@ class Config:
     update_check: bool = True  # look for a newer version when the pet starts
     update_url: str = ""  # address of the update file (update.json)
     update_skipped: str = ""  # the version the user answered "Later" to
+    suggest_url: str = "https://desktop-pet-download-3iz4pk.freebuff.site"
+    suggest_key: str = ""  # the owner key: only this copy can read the inbox
 
 
 def save_config(config: Config, path: str | Path | None = None) -> bool:

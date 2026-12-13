@@ -70,6 +70,27 @@ PATTERNS = [
 ]
 
 
+def _own_secrets() -> list[str]:
+    """The owner key of the suggestion inbox, so the scan can look for it."""
+    found = []
+    for base in (ROOT, ROOT / ".secrets"):
+        for name in ("suggest_key.txt",):
+            try:
+                text = (base / name).read_text(encoding="utf-8").strip()
+            except OSError:
+                continue
+            if len(text) > 8:
+                found.append(text)
+    try:
+        data = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+        key = str(data.get("suggest_key") or "").strip()
+        if len(key) > 8:
+            found.append(key)
+    except (OSError, json.JSONDecodeError):
+        pass
+    return found
+
+
 def denied(rel: str) -> bool:
     if rel in DENY_FILES:
         return True
@@ -122,6 +143,7 @@ def personal_data(files: list[str]) -> list[str]:
     """Problems found in the files that would go in the zip."""
     problems = []
     key = _own_key()
+    secrets = _own_secrets()
     for rel in files:
         path = ROOT / rel
         if path.suffix.lower() not in TEXT_SUFFIXES:
@@ -133,6 +155,8 @@ def personal_data(files: list[str]) -> list[str]:
             continue
         if key and len(key) > 8 and key in text:
             problems.append(f"{rel}: holds your API key")
+        if any(item in text for item in secrets):
+            problems.append(f"{rel}: holds your suggestion inbox key")
         for pattern, what in PATTERNS:
             if pattern.search(text):
                 problems.append(f"{rel}: looks like a {what}")

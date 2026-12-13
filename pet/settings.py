@@ -20,7 +20,7 @@ from collections.abc import Callable
 from pathlib import Path
 from tkinter import ttk
 
-from . import brain, placeholder, update
+from . import brain, placeholder, suggest, update
 from .assets import BUILTIN, STATES, load_frames, sprite_names
 from .config import Config, save_config
 
@@ -91,6 +91,7 @@ class SettingsWindow:
         self._build_brainy_tab()
         self._build_update_tab()
         self._build_voice_tab()
+        self._build_suggest_tab()
 
         self._fill()
         self._place_near(master)
@@ -657,6 +658,143 @@ class SettingsWindow:
             self.win.after(1000, self._show_voice_state)
         except tk.TclError:
             pass
+
+    def _build_suggest_tab(self) -> None:
+        tab = tk.Frame(self.tabs, padx=8, pady=8)
+        self.tabs.add(tab, text="Suggest")
+
+        tk.Label(
+            tab, text="Send a note", anchor="w", font=("Segoe UI", 10, "bold")
+        ).pack(anchor="w", pady=(0, 4))
+        tk.Label(
+            tab,
+            text="A bug, an idea, or a word about the pet. It goes to the person who made the pet.",
+            anchor="w",
+            fg="#555555",
+            wraplength=330,
+            justify="left",
+        ).pack(anchor="w")
+
+        self.suggest_text = tk.Text(tab, width=40, height=5, wrap="word")
+        self.suggest_text.pack(anchor="w", pady=(6, 0))
+        row = tk.Frame(tab)
+        row.pack(anchor="w", pady=(6, 0))
+        self.suggest_button = tk.Button(row, text="Send", command=self.send_suggestion)
+        self.suggest_button.pack(side="left")
+        self.suggest_status = tk.Label(
+            tab, anchor="w", fg="#555555", wraplength=330, justify="left"
+        )
+        self.suggest_status.pack(anchor="w", pady=(6, 0))
+
+        tk.Frame(tab, height=1, bg="#d0d0d0").pack(fill="x", pady=(12, 8))
+
+        tk.Label(
+            tab, text="Inbox", anchor="w", font=("Segoe UI", 10, "bold")
+        ).pack(anchor="w", pady=(0, 4))
+        self.inbox_list = tk.Listbox(tab, height=6, width=48, activestyle="none")
+        self.inbox_list.pack(anchor="w")
+        inbox_row = tk.Frame(tab)
+        inbox_row.pack(anchor="w", pady=(6, 0))
+        self.inbox_button = tk.Button(inbox_row, text="Refresh", command=self.refresh_inbox)
+        self.inbox_button.pack(side="left")
+        self.inbox_done_button = tk.Button(
+            inbox_row, text="Mark as read", command=self.mark_inbox_done
+        )
+        self.inbox_done_button.pack(side="left", padx=8)
+        self.inbox_status = tk.Label(
+            tab, anchor="w", fg="#555555", wraplength=330, justify="left"
+        )
+        self.inbox_status.pack(anchor="w", pady=(6, 0))
+        self._inbox_items: list = []
+
+        if suggest.can_read(self.config):
+            self.inbox_status.configure(text="Press Refresh to read the notes.")
+        else:
+            self.inbox_button.configure(state="disabled")
+            self.inbox_done_button.configure(state="disabled")
+            self.inbox_status.configure(
+                text="The inbox is for the owner only. Add the owner key in config.json (suggest_key)."
+            )
+
+    def send_suggestion(self) -> None:
+        text = self.suggest_text.get("1.0", "end").strip()
+        self.suggest_button.configure(state="disabled")
+        self.suggest_status.configure(text="Sending...")
+        box: queue.Queue = queue.Queue()
+
+        def work() -> None:
+            box.put(suggest.send(self.config, text))
+
+        threading.Thread(target=work, daemon=True).start()
+        self._poll_suggest(box)
+
+    def _poll_suggest(self, box: queue.Queue) -> None:
+        try:
+            ok, note = box.get_nowait()
+        except queue.Empty:
+            try:
+                self.win.after(200, self._poll_suggest, box)
+            except tk.TclError:
+                pass
+            return
+        try:
+            self.suggest_button.configure(state="normal")
+            self.suggest_status.configure(text=note)
+            if ok:
+                self.suggest_text.delete("1.0", "end")
+        except tk.TclError:
+            pass
+
+    def refresh_inbox(self) -> None:
+        self.inbox_button.configure(state="disabled")
+        self.inbox_status.configure(text="Reading the notes...")
+        box: queue.Queue = queue.Queue()
+
+        def work() -> None:
+            box.put(suggest.inbox(self.config))
+
+        threading.Thread(target=work, daemon=True).start()
+        self._poll_inbox(box)
+
+    def _poll_inbox(self, box: queue.Queue) -> None:
+        try:
+            ok, items, note = box.get_nowait()
+        except queue.Empty:
+            try:
+                self.win.after(200, self._poll_inbox, box)
+            except tk.TclError:
+                pass
+            return
+        try:
+            self.inbox_button.configure(state="normal")
+        except tk.TclError:
+            return
+        if not ok:
+            self.inbox_status.configure(text=note)
+            return
+        self._inbox_items = items
+        self.inbox_list.delete(0, "end")
+        for item in items:
+            mark = "  " if item.done else "* "
+            line = f"{mark}{item.when}  v{item.version or '?'}  {item.text}"
+            self.inbox_list.insert("end", line[:120])
+        if not items:
+            self.inbox_status.configure(text="No notes yet.")
+            return
+        new = sum(1 for item in items if not item.done)
+        self.inbox_status.configure(text=f"{len(items)} notes, {new} not read.")
+
+    def mark_inbox_done(self) -> None:
+        picked = self.inbox_list.curselection()
+        if not picked or picked[0] >= len(self._inbox_items):
+            self.inbox_status.configure(text="Pick a note first.")
+            return
+        item = self._inbox_items[picked[0]]
+        ok, note = suggest.mark_done(self.config, item.id)
+        if not ok:
+            self.inbox_status.configure(text=note)
+            return
+        self.refresh_inbox()
 
     # ----- layout -----
 

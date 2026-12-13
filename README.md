@@ -107,6 +107,20 @@ The same values are in `config.json`:
 list, so "hey pet" and "hey pixel" both work. The voice code checks the wake
 word first, then sends the rest of the sentence here.
 
+## Suggestion box
+
+Settings has a **Suggest** tab. A person writes a note and presses **Send**. The
+note goes to the site (`/api/suggest`) and the site keeps it in a small
+database (D1).
+
+The **Inbox** under the note is for the owner only. It reads the notes with the
+owner key in `config.json` (`suggest_key`). The owner key is not in the public
+download: the first start of a new copy clears it, and `tools/package.py`
+stops if the key is in a file. The site keeps the key as the secret
+`SUGGEST_KEY`.
+
+A person can also write a note on the site: `/suggest`.
+
 ## Microphone
 
 Open **Settings**, then **Behavior**. The **Microphone** list shows every
@@ -218,6 +232,9 @@ Put the address of that file in **Settings**, **Update**, **Update address**.
 Without an address the pet does not check anything.
 
 The public download is a small site: `https://desktop-pet-download-3iz4pk.freebuff.site/`.
+The app zip is too large for the site, so it lives in a GitHub release:
+`https://github.com/ChickenNR1/desktop-pet/releases`. The code is in that
+repo too. The site page links to both release files.
 The site folder is `web/`. Its update file is `web/public/update.js`, and the
 pet reads it at
 `https://desktop-pet-download-3iz4pk.freebuff.site/update.js`. A site serves a
@@ -226,10 +243,11 @@ pet reads it at
 
 To publish a new version:
 
-1. Run `python tools/package.py` and copy the zip to `web/public/downloads/`.
-2. Write the new number and notes in `version.json`.
-3. Run `python web/scripts/make_update_json.py`.
-4. Deploy the `web/` folder to the site again.
+1. Write the new number and notes in `version.json`.
+2. Run `python tools/package.py` for the source zip.
+3. Run `python tools/build_app.py` for the app zip.
+4. Make a GitHub release `v<version>` and upload both zips.
+5. Run `python web/scripts/make_update_json.py` and deploy `web/` again.
 
 To release a version:
 
@@ -432,5 +450,3 @@ Phrases like "open the calculator app" or "open up spotify" also work.
 
 If a name sounds close to an app that is open or installed, the pet uses
 that app. For example "close seem" closes Steam.
-
-<sub>Made with Buffy, a human didn't verify it yet</sub>
