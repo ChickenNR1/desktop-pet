@@ -1,8 +1,9 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "notes": [
-    "New: a suggestion box in Settings, Suggest. Write a note there and it goes to the person who made the pet.",
-    "New: the owner of the pet has an inbox in Settings, Suggest, and marks the notes as read.",
-    "New: the download page has a suggestion box too, for people who do not use the app."
+    "New: a launcher window. Double click Launcher.exe, press Install, and it puts the pet on your PC and makes a shortcut on your desktop.",
+    "New: the launcher shows the voice files download, and has Start, Check for updates and Remove buttons.",
+    "New: tick one box in the launcher to start the pet with Windows.",
+    "New: the pet no longer starts by itself after an install. Open it from your desktop."
   ]
 }

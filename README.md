@@ -131,6 +131,28 @@ The same values are in `config.json`:
 list, so "hey pet" and "hey pixel" both work. The voice code checks the wake
 word first, then sends the rest of the sentence here.
 
+## Launcher
+
+`launcher_app.py` is the first window a person sees. It has one big Install
+button:
+
+- it copies `DesktopPet.exe` to `%LOCALAPPDATA%\Programs\DesktopPet`,
+- it writes the settings and downloads the voice files, one file at a time,
+  with a progress bar,
+- it makes `Desktop Pet.lnk` on the desktop and in the Start menu, with the
+  pet's face as the icon,
+- it can add the pet to the Startup folder when the box is ticked.
+
+After the install the same window is a small control panel: Start, Open
+folder, Check for updates, Remove. Remove asks first, then deletes the
+shortcuts, the program, the voice files and the settings.
+
+The launcher never starts the pet by itself. People find that suspicious.
+
+Paths follow `PET_INSTALL_DIR`, `PET_HOME` and `USERPROFILE`, so a test can
+use a temp folder. `python tools/shots_launcher.py` draws the window in three
+states and saves the pictures in `screenshots/`.
+
 ## Suggestion box
 
 Settings has a **Suggest** tab. A person writes a note and presses **Send**. The
@@ -294,8 +316,11 @@ two single-file programs and the start guide. No Python is needed on the new
 PC. PyInstaller must be installed.
 
 - `DesktopPet.exe` starts the pet without a console.
-- `Setup.exe` downloads the voice files once (1.4 GB, in parts, and it can
-  continue after a break), then starts the pet.
+- `Launcher.exe` installs the pet: it copies the program to
+  `%LOCALAPPDATA%\Programs\DesktopPet`, downloads the voice files once (1.4 GB,
+  in parts, and it can continue after a break), and makes a desktop and Start
+  menu shortcut. It does not start the pet by itself: the window tells the
+  person to open it from the desktop.
 
 The build copies no `config.json`, so no API key ships. A new user gets
 their own files in `%USERPROFILE%\DesktopPet`. `PET_HOME` points at another

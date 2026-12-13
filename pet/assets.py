@@ -11,7 +11,7 @@ from pathlib import Path
 
 FRAME = 256
 STATES = ("idle", "walk", "sleep", "drag")
-EXPECTED_FRAMES = {"idle": 4, "walk": 6, "sleep": 2, "drag": 1}
+EXPECTED_FRAMES = {"idle": 4, "walk": 6, "sleep": 6, "drag": 1}
 BUILTIN = "built-in"  # the pet that is drawn in code, with no PNG sheets
 
 

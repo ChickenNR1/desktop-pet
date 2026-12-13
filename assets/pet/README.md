@@ -6,19 +6,26 @@ This folder holds the art for the desktop pet. The other agents read it.
 
 | Folder | Pet | Frames |
 | --- | --- | --- |
-| `slime/` | Slime | idle 4, walk 6, sleep 2 |
-| `shroom/` | Mushroom Pal | idle 4, walk 6, sleep 2 |
-| `chatty/` | Chatty | idle 4, walk 6, sleep 2, drag 1 |
-| `deepfin/` | Deepfin | idle 4, walk 6, sleep 2, drag 1 |
-| `moony/` | Moony | idle 4, walk 6, sleep 2, drag 1 |
-| `vibey/` | Vibey | idle 4, walk 6, sleep 2, drag 1 |
-| `snowy/` | Snowy (snow leopard) | idle 6, walk 6, sleep 2, drag 1 |
+| `slime/` | Slime | idle 4, walk 6, sleep 6 |
+| `shroom/` | Mushroom Pal | idle 4, walk 6, sleep 6 |
+| `chatty/` | Chatty | idle 4, walk 6, sleep 6, drag 1 |
+| `deepfin/` | Deepfin | idle 4, walk 6, sleep 6, drag 1 |
+| `moony/` | Moony | idle 4, walk 6, sleep 6, drag 1 |
+| `vibey/` | Vibey | idle 4, walk 6, sleep 6, drag 1 |
+| `snowy/` | Snowy (snow leopard) | idle 6, walk 6, sleep 6, drag 1 |
 
 Each folder has `idle-sheet.png`, `walk-sheet.png`, `sleep-sheet.png`, `icon.png`, and
 one `frame-NN.png` per idle and walk frame (idle frames first, then walk frames).
 `preview.png` is only for review. Do not load it in the app.
 
-The four mascots are drawn in code by `tools/draw_mascots.py` (`python tools/draw_mascots.py`).
+The four mascots are drawn in code by `tools/refine_mascots.py` (`python tools/refine_mascots.py`).
+That script also writes the Slime and Mushroom Pal proposals, which the user rejected, so
+do not copy those two out of `proposals/`. `tools/draw_mascots.py` draws the older, flatter
+version; do not run it over the four mascots now.
+The sleep loop is made by `tools/make_sleep.py`. It takes each pet's own sleep
+frame, sits it a little lower, and adds three Z's that rise from the head. Run
+it after the draw tools, because they write the older flat 2 frame sleep. It
+keeps the earlier sheets in `proposals/sleep-before/`.
 Each state has its own face: a blink in idle, closed eyes in sleep, and wide eyes with
 an open mouth while the pet is held or thrown. The concept JPEGs are look references only.
 
@@ -34,7 +41,7 @@ grid into the four sheets, so the base pose keeps every cell of the drawing. Old
 | `idle.png` | Pet stands still. 1 frame. |
 | `idle-sheet.png` | Idle loop, 4 frames, 256x256 each, in one row. |
 | `walk-sheet.png` | Walk loop, 6 frames, 256x256 each, in one row. |
-| `sleep-sheet.png` | Sleep loop, 2 frames, 256x256 each, in one row. |
+| `sleep-sheet.png` | Sleep loop, 6 frames, 256x256 each, in one row. |
 | `drag.png` | Pet is picked up. 1 frame. |
 | `icon.png` | Window and tray icon, 256x256. |
 

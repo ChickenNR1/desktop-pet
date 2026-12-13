@@ -33,6 +33,8 @@ TOP_FILES = [
     "version.json",
     "config.example.json",
     "update.example.json",
+    "launcher_app.py",
+    "APP-README.txt",
 ]
 # Small files from other folders.
 EXTRA_FILES = [
@@ -40,6 +42,7 @@ EXTRA_FILES = [
     "voice/README.md",
     "voice/config.example.json",
     "tools/package.py",
+    "tools/build_app.py",
 ]
 # Every .py file of these folders goes in.
 CODE_FOLDERS = ["pet", "voice"]

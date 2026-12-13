@@ -29,7 +29,7 @@ BUBBLE_ROOM = 74
 MIN_SCALE = 0.4
 MAX_SCALE = 2.5
 SCALE_STEP = 1.1  # one mouse wheel notch
-FPS = {"idle": 6, "walk": 10, "sleep": 2, "drag": 6}
+FPS = {"idle": 6, "walk": 10, "sleep": 4, "drag": 6}
 TICK_MS = 40
 
 
