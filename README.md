@@ -450,3 +450,5 @@ Phrases like "open the calculator app" or "open up spotify" also work.
 
 If a name sounds close to an app that is open or installed, the pet uses
 that app. For example "close seem" closes Steam.
+
+<sub>Made with Buffy, a human didn't verify it yet</sub>
