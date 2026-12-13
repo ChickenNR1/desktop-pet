@@ -146,6 +146,7 @@ TITLES: dict[str, str] = {
 
 SEARCHES: dict[str, str] = {
     "google": "https://www.google.com/search?q={}",
+    "brave": "https://search.brave.com/search?q={}",
     "youtube": "https://www.youtube.com/results?search_query={}",
     "github": "https://github.com/search?q={}",
     "amazon": "https://www.amazon.de/s?k={}",

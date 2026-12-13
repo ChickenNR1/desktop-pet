@@ -852,7 +852,11 @@ HELP_GROUPS: dict[str, tuple[str, list[str]]] = {
     ),
     "sites": (
         "Websites",
-        ["open youtube", "open gmail in firefox", "search for cats", "open downloads"],
+        ["open youtube", "open gmail in firefox", "search for cats", "search for cats on brave", "open downloads"],
+    ),
+    "messages": (
+        "Messages",
+        ["tell matthew on discord I am late", "open slack", "tell ana on slack dinner is ready"],
     ),
     "windows": (
         "Windows",

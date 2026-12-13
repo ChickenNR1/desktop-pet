@@ -1,7 +1,8 @@
 {
-  "version": "1.8.1",
+  "version": "1.9",
   "notes": [
-    "Fix: the download file has a clear name now, DesktopPet-1.8.1-Windows.zip. Download that file, not the source. Unpack it, then double click Launcher.exe.",
-    "Fix: the launcher now says you opened the source code when a person starts it from the source folder, in place of a crash."
+    "New: tell someone on Discord or Slack. Say: tell matthew on discord I will be there in 10. The pet finds the name, checks the talk it landed in, then sends your line.",
+    "New: search on Brave. Say: search for used bikes on brave.",
+    "Fixed: the pet opened Discord and stopped when you asked it to tell someone. It now does the whole job."
   ]
 }

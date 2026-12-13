@@ -515,6 +515,35 @@ class Dispatcher:
                 last = display
                 continue
 
+            if action.kind == "message":
+                app_name = action.target
+                person, _, text = action.arg.partition("|")
+                display = app_name.title()
+                if not self.dry_run and not control.is_open(app_name):
+                    found = apps.resolve(app_name)
+                    if found is None:
+                        parts.append(f"I cannot find {display}.")
+                        ok = False
+                        continue
+                    target, display = found
+                    try:
+                        apps.launch(target)
+                    except OSError:
+                        parts.append(f"I cannot open {display}.")
+                        ok = False
+                        continue
+                    if not control.wait_for_window(app_name, 15.0):
+                        parts.append(f"{display} did not open.")
+                        ok = False
+                        continue
+                if self.dry_run:
+                    parts.append(f"Would tell {person} on {display}.")
+                    continue
+                ok_now, note = control.send_message(app_name, person, text)
+                parts.append(note)
+                ok = ok and ok_now
+                continue
+
             if action.kind == "search":
                 found = sites.search_url(action.provider or "google", action.target)
                 try:

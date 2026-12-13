@@ -42,7 +42,7 @@ _LEADINS = (
     "make",
     "put",
 )
-_TARGET_HEAD = ("up", "the", "my", "a", "an", "to", "folder")
+_TARGET_HEAD = ("up", "the", "my", "a", "an", "to", "on", "folder")
 _TARGET_TAIL = (
     "please",
     "now",
@@ -66,7 +66,13 @@ _TARGET_TAIL = (
     "button",
 )
 _BROWSERS = ("brave", "firefox", "chrome", "edge", "opera")
-_SEARCH_SITES = ("youtube", "github", "amazon", "wikipedia", "reddit", "spotify", "steam")
+_SEARCH_SITES = ("youtube", "github", "amazon", "wikipedia", "reddit", "spotify", "steam", "brave")
+_SEARCH_ENGINES = ("google", "brave")
+
+# Apps with a quick switcher: Ctrl and K, type a name, Enter.
+CHAT_APPS = ("discord", "slack")
+_MESSAGE_VERBS = ("tell", "text", "dm", "message", "msg", "send")
+_MESSAGE_FILLER = ("a", "an", "the", "to", "my", "message", "note", "text", "that", "saying")
 _NOISE = {
     "thanks",
     "thank you",
@@ -707,25 +713,70 @@ def _browser_suffix(words: list[str]) -> tuple[str, list[str]]:
 
 
 def _search_action(words: list[str]) -> Action | None:
-    """Read 'search for X' or 'google X'."""
-    if len(words) > 1 and words[0] == "google":
-        return Action("search", " ".join(words[1:]))
-    if len(words) > 2 and words[0] == "look" and words[1] == "up":
-        return Action("search", " ".join(words[2:]))
-    if "search" in words:
+    """Read 'search for X', 'look X up', 'google X' or 'brave X'."""
+    provider = ""
+    rest: list[str] = []
+    if len(words) > 1 and words[0] in _SEARCH_ENGINES:
+        provider, rest = words[0], words[1:]
+    elif len(words) > 2 and words[0] == "look" and "up" in words[1:]:
+        cut = words.index("up", 1)
+        rest = words[1:cut] + words[cut + 1 :]
+    elif "search" in words:
         rest = words[words.index("search") + 1 :]
-        provider = "google"
         if rest and rest[0] in _SEARCH_SITES:
-            provider = rest[0]
-            rest = rest[1:]
+            provider, rest = rest[0], rest[1:]
         if rest and rest[0] == "for":
             rest = rest[1:]
-        if len(rest) >= 2 and rest[-2] == "on" and rest[-1] in _SEARCH_SITES:
-            provider = rest[-1]
-            rest = rest[:-2]
-        if rest:
-            return Action("search", " ".join(rest), provider=provider)
-    return None
+    if not rest:
+        return None
+    # "cats on brave" and "cats in wikipedia" pick the site.
+    for index in range(len(rest) - 1):
+        if rest[index] in ("on", "in", "with") and rest[index + 1] in _SEARCH_SITES:
+            provider, rest = rest[index + 1], rest[:index]
+            break
+    query = " ".join(rest).strip()
+    if not query:
+        return None
+    return Action("search", query, provider=provider or "google")
+
+
+def _message_action(words: list[str], default_app: str = "") -> Action | None:
+    """Read 'tell matthew on discord i am late'.
+
+    The person is one word. The text is everything after the app name. The app
+    comes from the words, or from the app the sentence opened just before.
+    """
+    app = default_app
+    app_at = None
+    for index, word in enumerate(words):
+        if word in CHAT_APPS and index and words[index - 1] in ("on", "in", "via", "to"):
+            app, app_at = word, index
+            break
+    if not app:
+        return None
+    verb_at = next((i for i, word in enumerate(words) if word in _MESSAGE_VERBS), None)
+    if verb_at is None:
+        return None
+    if app_at is not None and verb_at < app_at:
+        people = [w for w in words[verb_at + 1 : app_at - 1] if w not in _MESSAGE_FILLER]
+        body = words[app_at + 1 :]
+    else:
+        people = [w for w in words[verb_at + 1 : verb_at + 2] if w not in _MESSAGE_FILLER]
+        body = words[verb_at + 2 :]
+    if people and people[0] in ("me", "him", "her", "them", "everyone", "you", "us", "it"):
+        return None
+    body = list(body)
+    while body and body[0] in _MESSAGE_FILLER:
+        body = body[1:]
+    if not people or not body:
+        return None
+    text = " ".join(body)
+    for tail in (" over text", " by text"):
+        if text.endswith(tail):
+            text = text[: -len(tail)]
+    if not text.strip():
+        return None
+    return Action("message", app, verb=people[0], arg=f"{people[0]}|{text}")
 
 
 def _split_keep(text: str) -> tuple[str, list[str]]:
@@ -832,6 +883,15 @@ def parse(text: str, pet_name: str) -> Parsed:
                 actions.append(action)
                 last = action
                 continue
+
+        chat = ""
+        if last is not None and last.kind in ("open", "message"):
+            chat = normalize(last.target)
+        message = _message_action(words, chat if chat in CHAT_APPS else "")
+        if message is not None:
+            actions.append(message)
+            last = message
+            continue
 
         found = _search_action(words)
         if found is not None:

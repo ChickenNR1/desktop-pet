@@ -53,6 +53,8 @@ for _n in range(1, 13):
     VK[f"f{_n}"] = 0x6F + _n
 
 MOD = {"ctrl": 0x11, "control": 0x11, "shift": 0x10, "alt": 0x12, "win": 0x5B, "windows": 0x5B}
+CHAT_APPS = ("discord", "slack")
+
 VK_F11 = 0x7A
 VK_VOLUME_MUTE = 0xAD
 VK_VOLUME_DOWN = 0xAE
@@ -366,6 +368,65 @@ def type_text(text: str) -> tuple[bool, str]:
             user32.SendInput(1, ctypes.byref(item), ctypes.sizeof(_INPUT))
         time.sleep(0.004)
     return True, "Typing."
+
+
+def is_open(name: str) -> bool:
+    """True when a window of this app is on the screen."""
+    return bool(_matching_windows(name))
+
+
+def wait_for_window(name: str, timeout: float = 12.0) -> bool:
+    """Wait until the app shows a window."""
+    end = time.time() + timeout
+    while time.time() < end:
+        if _matching_windows(name):
+            return True
+        time.sleep(0.5)
+    return False
+
+
+def window_title(hwnd: int) -> str:
+    """The title of one window."""
+    length = user32.GetWindowTextLengthW(hwnd)
+    if length <= 0:
+        return ""
+    buffer = ctypes.create_unicode_buffer(length + 1)
+    user32.GetWindowTextW(hwnd, buffer, length + 1)
+    return buffer.value
+
+
+def send_message(name: str, person: str, text: str) -> tuple[bool, str]:
+    """Send one message to one person in a chat app.
+
+    Discord and Slack open their quick switcher with Ctrl and K. The pet types
+    the name, presses Enter on the first result, types the line and sends it.
+    Before the send it reads the window title, which holds the name of the talk
+    it landed in. If the name is not there, it stops and sends nothing.
+    """
+    if name not in CHAT_APPS:
+        return False, "I can only send messages in Discord and Slack."
+    person, text = (person or "").strip(), (text or "").strip()
+    if not person or not text:
+        return False, "I did not hear who and what."
+    windows = _matching_windows(name)
+    if not windows:
+        return False, f"{name.title()} is not open."
+    _focus(windows[0].hwnd)
+    time.sleep(0.6)
+    _press(ord("K"), (MOD["ctrl"],))
+    time.sleep(0.9)
+    type_text(person)
+    time.sleep(1.2)
+    _press(VK["enter"])
+    time.sleep(1.3)
+    title = normalize(window_title(user32.GetForegroundWindow()))
+    if normalize(person) not in title:
+        _press(VK["escape"])
+        return False, f"I cannot find {person}. Nothing was sent."
+    type_text(text)
+    time.sleep(0.3)
+    _press(VK["enter"])
+    return True, f"Message sent to {person.title()}."
 
 
 def mouse_click(double: bool = False) -> tuple[bool, str]:
