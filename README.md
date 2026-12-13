@@ -311,7 +311,7 @@ This copy is `1.4`. The check compares the numbers, so `1.10` is newer than
 python tools/build_app.py
 ```
 
-This makes `app_out/desktop-pet-<version>-app.zip` (about 103 MB). It holds
+This makes `app_out/DesktopPet-<version>-Windows.zip` (about 126 MB). It holds
 two single-file programs and the start guide. No Python is needed on the new
 PC. PyInstaller must be installed.
 

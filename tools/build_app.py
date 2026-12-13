@@ -8,8 +8,9 @@ What it makes, in `app_out/`:
 - `DesktopPet.exe`  the pet. No console, no Python needed.
 - `Launcher.exe`    the window that installs the pet, gets the voice files
                     and makes the desktop shortcut.
-- `desktop-pet-<version>-app.zip`  the two programs, the art, the docs and
-                    the example settings.
+- `DesktopPet-<version>-Windows.zip`  the two programs, the art, the docs
+                    and the example settings. The name says it is the app, so
+                    nobody picks the source file by mistake.
 
 The voice files are 1.4 GB, so they are not in the zip. Launcher.exe gets them
 once on the new PC.
@@ -162,11 +163,11 @@ def main(argv: list[str] | None = None) -> int:
         print("quick build ready:", DIST / "DesktopPet.exe")
         return 0
 
-    pack = OUT / f"desktop-pet-{version()}-app"
+    pack = OUT / f"DesktopPet-{version()}-Windows"
     collect_app(pack)
-    archive = OUT / f"desktop-pet-{version()}-app"
+    archive = OUT / f"DesktopPet-{version()}-Windows"
     shutil.make_archive(str(archive), "zip", pack)
-    size = (OUT / f"desktop-pet-{version()}-app.zip").stat().st_size / 1_000_000
+    size = (OUT / f"DesktopPet-{version()}-Windows.zip").stat().st_size / 1_000_000
     print(f"made {archive}.zip ({size:.1f} MB)")
     return 0
 

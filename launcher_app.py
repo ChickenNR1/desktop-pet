@@ -37,6 +37,7 @@ import tkinter as tk
 WORD = "DesktopPet"
 LAUNCHER = "Launcher.exe"
 TITLE = "Desktop Pet"
+DOWNLOAD_URL = "https://github.com/ChickenNR1/desktop-pet/releases/latest"
 ACCENT = "#2b7a78"
 INK = "#1c1b19"
 MUTED = "#5f5a52"
@@ -452,7 +453,11 @@ class Launcher(tk.Tk):
         if source is not None:
             shutil.copy2(source, folder / (WORD + ".exe"))
         elif not (folder / (WORD + ".exe")).is_file():
-            raise RuntimeError("DesktopPet.exe is not next to the launcher. Unpack the zip again.")
+            raise RuntimeError(
+                "DesktopPet.exe is not next to the launcher. You opened the source "
+                "code, not the app. Download DesktopPet-<version>-Windows.zip from "
+                f"{DOWNLOAD_URL} and unpack that file."
+            )
         for name in ("START HERE.txt",):
             beside = code_root() / name
             if beside.is_file():
@@ -616,6 +621,20 @@ class Launcher(tk.Tk):
 def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     os.environ.setdefault("PET_HOME", str(data_dir()))
+    if not getattr(sys, "frozen", False) and source_exe() is None:
+        # Started from the source download, which holds no DesktopPet.exe.
+        root = tk.Tk()
+        root.withdraw()
+        messagebox.showinfo(
+            TITLE,
+            "This folder is the source code. It is not the app.\n\n"
+            "Download DesktopPet-<version>-Windows.zip from the GitHub release, "
+            "unpack it, then double click Launcher.exe.\n\n"
+            + DOWNLOAD_URL,
+            parent=root,
+        )
+        root.destroy()
+        return 0
     app = Launcher()
     if "--install-now" in args:
         app.after(400, app.install)

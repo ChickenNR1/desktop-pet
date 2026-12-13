@@ -2,7 +2,7 @@
 
 Run it from the project folder:
 
-    python tools/package.py            # write dist/desktop-pet-<version>.zip
+    python tools/package.py            # write dist/desktop-pet-<version>-source.zip
     python tools/package.py --check    # only look for personal data
 
 The zip holds the code, the art, the example settings and the docs. It leaves
@@ -178,7 +178,7 @@ def build(files: list[str]) -> Path:
     number = version()
     top = f"desktop-pet-{number}"
     DIST.mkdir(exist_ok=True)
-    out = DIST / f"{top}.zip"
+    out = DIST / f"{top}-source.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for rel in files:
             archive.write(ROOT / rel, f"{top}/{rel}")
