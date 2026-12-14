@@ -1,7 +1,9 @@
 {
-  "version": "1.9.1",
+  "version": "2.0",
   "notes": [
-    "Fix: before it sends a Discord or Slack message, the pet now needs the exact name in the talk title. \"matthew\" does not match \"@Tim\" any more.",
-    "If the name is not exact, the pet sends nothing and says it cannot find that person."
+    "The pet shows two messages on the screen at a time, even while it speaks. Before, a message stayed on screen for a few seconds.",
+    "New: the pet changes the volume the easy way. Say \"volume up\", \"set the volume to 30\" or \"mute\".",
+    "New: when the voice part cannot start Python, the pet writes a note that says how to fix it. Open it with --fix-python.",
+    "The source download no longer carries 1.5 GB of voice files. It is 12 MB now. The source needs Python, and the pet gets the voice files itself."
   ]
 }

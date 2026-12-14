@@ -49,6 +49,16 @@ That folder holds:
 
 If something goes wrong, read logs\pet.log.
 
+THE VOICE DOES NOT WORK
+-----------------------
+
+The pet and its commands work without the voice. Only the ears need Python.
+
+If you see "Failed to start embedded python interpreter", the Python install
+on the PC is broken or is not an install. Open DesktopPet.exe with
+--fix-python, or read the file "fix the voice.txt" in the folder above. It
+says which page to open and what to press.
+
 REMOVE IT
 ---------
 

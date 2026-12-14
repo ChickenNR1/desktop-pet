@@ -78,7 +78,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-server", action="store_true", help="do not start the bridge server")
     parser.add_argument("--no-voice", action="store_true", help="do not start the microphone parts")
     parser.add_argument("--list-commands", action="store_true", help="print every command and exit")
+    parser.add_argument(
+        "--fix-python",
+        action="store_true",
+        help="write a note about the voice part and Python, and open it",
+    )
     args = parser.parse_args(argv)
+
+    if args.fix_python:
+        from . import config as pet_config
+        from .python_check import fix
+
+        path = fix(bool(getattr(sys, "frozen", False)), pet_config.CODE_ROOT)
+        print(f"Wrote {path}" if path else "Cannot write the note.")
+        return 0 if path else 1
 
     if args.list_commands:
         from .extras import help_full
@@ -239,12 +252,32 @@ def _start_voice(
         voice = Voice(on_command=on_command, on_wake=on_wake, config=voice_cfg)
         voice.start()
     except Exception as exc:
-        print(f"Voice: off ({exc})", file=sys.stderr)
-        return None
+            print(f"Voice: off ({exc})", file=sys.stderr)
+            _voice_problem(str(exc))
+            return None
 
     holder["voice"] = voice
     threading.Thread(target=_greet_when_ready, args=(voice, inbox), daemon=True).start()
     return voice
+
+
+def _voice_problem(text: str) -> None:
+    """Point the person to the fix when the voice part cannot start."""
+    words = text.lower()
+    if "interpreter" not in words and "python" not in words:
+        return
+    try:
+        from .config import CODE_ROOT
+        from .python_check import note
+
+        print("Voice: the Python install is broken. How to fix it:", file=sys.stderr)
+        print(note(bool(getattr(sys, "frozen", False)), CODE_ROOT), file=sys.stderr)
+        print(
+            "Voice: read the same text later with: DesktopPet.exe --fix-python",
+            file=sys.stderr,
+        )
+    except Exception:
+        pass
 
 
 def _greet_when_ready(voice: object, inbox: Queue) -> None:
